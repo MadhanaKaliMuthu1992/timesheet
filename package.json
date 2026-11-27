@@ -1,0 +1,1 @@
+{"name":"oasys-timesheet-automation","version":"1.0.0","private":true,"scripts":{"start":"node timesheet.js"},"dependencies":{"axios":"^1.7.0","dotenv":"^16.4.7"}}

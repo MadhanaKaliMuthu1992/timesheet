@@ -1,0 +1,26 @@
+name: OASYS Daily Timesheet Automation
+on:
+  schedule:
+    - cron: '30 5 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: timesheet-automation
+  cancel-in-progress: false
+jobs:
+  execute-timesheet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm start
+        env:
+          PMS_USERNAME: ${{ secrets.PMS_USERNAME }}
+          PMS_PASSWORD: ${{ secrets.PMS_PASSWORD }}
+          DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
+          TZ: Asia/Kolkata
